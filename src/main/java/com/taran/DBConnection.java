@@ -13,8 +13,8 @@ public class DBConnection {
 
             con = DriverManager.getConnection(
                 "jdbc:mysql://localhost:3306/gcet_events",
-                "root",
-                "vittu@321"
+                System.getenv("DB_USER"),
+                System.getenv("DB_PASSWORD")
             );
 
         } catch (Exception e) {
