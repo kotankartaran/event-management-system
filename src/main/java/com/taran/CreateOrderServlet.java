@@ -19,8 +19,9 @@ public class CreateOrderServlet extends HttpServlet {
 
         try {
 
-            // 🔐 Your Razorpay Keys
-            RazorpayClient client = new RazorpayClient("rzp_test_SYwhHsVZirKl3j", "k6G7m0R6Ucu6z0yxJiLEDfe2");
+            RazorpayClient client = new RazorpayClient(
+                System.getenv("RAZORPAY_KEY_ID"),
+                System.getenv("RAZORPAY_KEY_SECRET"));
 
             JSONObject options = new JSONObject();
             options.put("amount", 10000); // ₹100
